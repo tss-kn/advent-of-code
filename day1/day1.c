@@ -18,8 +18,8 @@ int comp(const void *a, const void *b);
 int find_top_3_stack(int numbers[], int numbers_len);
 static bool contains(const int arr[], int len, int target);
 
-int main() {
-    FILE *fptr = fopen("test_input.txt", "r");
+int main(int argc, char** argv) {
+    FILE *fptr = fopen(argv[1], "r");
     if (fptr == NULL) {
         perror("Could not open file");
         return -1;
@@ -116,5 +116,5 @@ int find_rep(int target, int numbers[], int numbers_len) {
 int comp(const void *a, const void *b) {
 
     // If a is smaller, positive value will be returned
-    return (((countpair_t *)a)->count < ((countpair_t *)b)->count);
+    return (((countpair_t *)b)->count - ((countpair_t *)a)->count);
 }
