@@ -116,5 +116,5 @@ int find_rep(int target, int numbers[], int numbers_len) {
 int comp(const void *a, const void *b) {
 
     // If a is smaller, positive value will be returned
-    return (((countpair_t *)b)->count - ((countpair_t *)a)->count);
+    return (((countpair_t *)a)->count - ((countpair_t *)b)->count);
 }
